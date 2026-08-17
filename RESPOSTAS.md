@@ -21,3 +21,19 @@ Dois exemplos de aplicações que utilizam UDP são plataformas de streaming, co
 
 3.
 A principal vantagem do UDP em relação ao TCP é a velocidade, pois ele não precisa estabelecer uma conexão antes de enviar os dados e possui menos controle sobre a transmissão. Já a principal desvantagem é que ele não garante a entrega nem a ordem dos pacotes. Se algum pacote for perdido, ele não é retransmitido, permitindo que a comunicação continue normalmente. Isso é ideal para aplicações em tempo real, como transmissões ao vivo e jogos online, onde a velocidade é mais importante do que a confiabilidade.
+
+## Parte C
+
+1.
+
+A principal diferença é que, no unicast, o servidor precisa enviar a mesma mensagem individualmente para cada cliente, gerando três transmissões na rede. Já no multicast, o servidor envia apenas uma vez para o grupo multicast, e todos os clientes inscritos nesse grupo recebem a mensagem ao mesmo tempo. Isso reduz o tráfego na rede e torna a comunicação mais eficiente.
+
+2.
+
+O TTL (Time-To-Live) define até onde um pacote multicast pode circular na rede antes de ser descartado. Ele é importante para limitar o alcance da mensagem, evitando que ela seja propagada para redes onde não é necessária e reduzindo tráfego desnecessário.
+
+3.
+
+Se um cliente ficar offline e voltar depois, ele não recebe os avisos que foram enviados enquanto estava desconectado. O multicast não armazena mensagens para entregar posteriormente; apenas os clientes que estão inscritos no grupo no momento do envio recebem os pacotes.
+
+No meu teste, o servidor enviou corretamente os cinco avisos e o cliente conseguiu entrar no grupo multicast, porém as mensagens não chegaram ao cliente. Também testei utilizando a interface de loopback, conforme sugerido no roteiro, mas o comportamento permaneceu o mesmo. Esse tipo de problema pode ocorrer devido a restrições da interface de rede ou do próprio ambiente de execução, como descrito na seção de solução de problemas do roteiro.
