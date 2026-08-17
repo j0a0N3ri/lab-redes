@@ -38,13 +38,3 @@ Se um cliente ficar offline e voltar depois, ele não recebe os avisos que foram
 
 No meu teste, o servidor enviou corretamente os cinco avisos e o cliente conseguiu entrar no grupo multicast, porém as mensagens não chegaram ao cliente. Também testei utilizando a interface de loopback, conforme sugerido no roteiro, mas o comportamento permaneceu o mesmo. Esse tipo de problema pode ocorrer devido a restrições da interface de rede ou do próprio ambiente de execução, como descrito na seção de solução de problemas do roteiro.
 
-## Parte D
-
-1.
-O WebSocket começa utilizando uma requisição HTTP para realizar o handshake com o servidor. Após esse processo, a conexão é atualizada para o protocolo WebSocket e permanece aberta, permitindo a troca de mensagens em tempo real nos dois sentidos, sem a necessidade de criar uma nova conexão para cada mensagem.
-
-2.
-No WebSocket, o servidor conhece todos os clientes que estão conectados e envia as mensagens diretamente para eles através das conexões já abertas. No Multicast, a mensagem é enviada para um grupo multicast, e somente os clientes que fazem parte desse grupo recebem os pacotes. Ou seja, no WebSocket o servidor controla os clientes conectados, enquanto no Multicast a distribuição é feita pela própria rede.
-
-3.
-O WebSocket é mais adequado para um mural em tempo real porque mantém uma conexão contínua entre cliente e servidor, permitindo que qualquer mensagem seja enviada imediatamente para todos os clientes conectados. Embora tanto o TCP quanto o WebSocket utilizem conexões contínuas, o WebSocket já oferece um protocolo próprio para comunicação em tempo real, facilitando o desenvolvimento desse tipo de aplicação.
